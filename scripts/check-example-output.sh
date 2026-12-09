@@ -57,9 +57,11 @@ normalize() {
 }
 
 # stack traces embed the project root path and machine-dependent
-# frame arguments/line numbers, drop them
+# frame arguments/line numbers, drop them; vendor line numbers change with
+# dependency updates, blank them
 normalize_junit() {
     sed -E -e 's/ time="[0-9]+(\.[0-9]+)?"/ time=""/g' -e "s|$PWD/||g" \
+        -e 's|(vendor/[^[:space:]:]+\.php):[0-9]+|\1:|g' \
         -e 's/^([[:space:]]*)#[0-9]+ \{main\}<\/failure>$/\1<\/failure>/' \
         | sed -E -e '/^Stack trace:$/d' -e '/^#[0-9]+ /d'
 }

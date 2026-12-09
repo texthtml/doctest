@@ -15,7 +15,7 @@
     <testcase name="factorial#1" classname="examples/factorial.php" time="" />
     <testcase name="factorial#2" classname="examples/factorial.php" time="" />
     <testcase name="factorial#3" classname="examples/factorial.php" time="">
-      <failure type="Webmozart\Assert\InvalidArgumentException" message="Expected no output. Got: &quot;720&quot;">Webmozart\Assert\InvalidArgumentException: Expected no output. Got: &quot;720&quot; in vendor/webmozart/assert/src/Assert.php:2640
+      <failure type="Webmozart\Assert\InvalidArgumentException" message="Expected no output. Got: &quot;720&quot;">Webmozart\Assert\InvalidArgumentException: Expected no output. Got: &quot;720&quot; in vendor/webmozart/assert/src/Assert.php:
 </failure>
     </testcase>
     <testcase name="factorial#4" classname="examples/factorial.php" time="" />
@@ -25,7 +25,7 @@
     </testcase>
     <testcase name="factorial#6" classname="examples/factorial.php" time="" />
     <testcase name="factorial#7" classname="examples/factorial.php" time="">
-      <failure type="Webmozart\Assert\InvalidArgumentException" message="Expected a value equal to 3628890. Got: 3628800">Webmozart\Assert\InvalidArgumentException: Expected a value equal to 3628890. Got: 3628800 in vendor/webmozart/assert/src/Assert.php:2640
+      <failure type="Webmozart\Assert\InvalidArgumentException" message="Expected a value equal to 3628890. Got: 3628800">Webmozart\Assert\InvalidArgumentException: Expected a value equal to 3628890. Got: 3628800 in vendor/webmozart/assert/src/Assert.php:
 </failure>
     </testcase>
   </testsuite>
