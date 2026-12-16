@@ -5,10 +5,8 @@ declare(strict_types=1);
 namespace TH\DocTest\Subscriber;
 
 use SebastianBergmann\CodeCoverage\CodeCoverage as PhpCodeCoverage;
-use SebastianBergmann\CodeCoverage\Driver\Selector;
 use SebastianBergmann\CodeCoverage\Exception as CodeCoverageException;
 use SebastianBergmann\CodeCoverage\Filter;
-use SebastianBergmann\CodeCoverage\Report\Clover;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Finder\Finder;
 use TH\DocTest\Event;
@@ -78,7 +76,7 @@ final class CodeCoverage implements EventSubscriberInterface
         }
 
         try {
-            $driver = (new Selector())->forLineCoverage($filter);
+            $driver = PhpCodeCoverageCompat::lineCoverageDriver($filter);
         } catch (CodeCoverageException $exception) {
             throw new \RuntimeException(
                 'No code coverage driver available: install & enable pcov (recommended) or xdebug',
@@ -102,7 +100,7 @@ final class CodeCoverage implements EventSubscriberInterface
         // TestStatus API, which moved between major versions
         $coverage->stop(true);
 
-        (new Clover())->process($coverage, $this->filename);
+        PhpCodeCoverageCompat::writeClover($coverage, $this->filename);
 
         self::$coverage = null;
     }
