@@ -6,26 +6,31 @@ namespace TH\DocTest\Tests\TestCase;
 
 use PHPUnit\Framework\TestCase;
 use TH\DocTest\TestCase\Example;
+use TH\DocTest\Tests\UnknownWebmozartAssertion;
 
 final class ExampleTest extends TestCase
 {
     public function testUnknownAssertMethodWithPrefix(): void
     {
-        $this->expectException(\Error::class);
-        $this->expectExceptionMessage('Call to undefined method Webmozart\Assert\Assert::NoSuchMethod()');
-
         // __callStatic proxies to Webmozart Assert; a bogus method name is expected to throw
-        // @mago-expect analysis:non-documented-method
-        Example::assertNoSuchMethod();
+        try {
+            // @mago-expect analysis:non-documented-method
+            Example::assertNoSuchMethod();
+            static::fail('unknown assertions must throw');
+        } catch (\Error|\BadMethodCallException $thrown) { // @mago-ignore analysis:avoid-catching-error (the native undefined-method Error IS the expected failure)
+            UnknownWebmozartAssertion::assertThrown('NoSuchMethod', $thrown);
+        }
     }
 
     public function testUnknownAssertMethodWithoutPrefix(): void
     {
-        $this->expectException(\Error::class);
-        $this->expectExceptionMessage('Call to undefined method Webmozart\Assert\Assert::noSuchMethod()');
-
         // __callStatic proxies to Webmozart Assert; a bogus method name is expected to throw
-        // @mago-expect analysis:non-documented-method
-        Example::noSuchMethod();
+        try {
+            // @mago-expect analysis:non-documented-method
+            Example::noSuchMethod();
+            static::fail('unknown assertions must throw');
+        } catch (\Error|\BadMethodCallException $thrown) { // @mago-ignore analysis:avoid-catching-error (the native undefined-method Error IS the expected failure)
+            UnknownWebmozartAssertion::assertThrown('noSuchMethod', $thrown);
+        }
     }
 }

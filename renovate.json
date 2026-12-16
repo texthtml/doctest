@@ -7,5 +7,13 @@
   ],
   "lockFileMaintenance": {
     "enabled": true
-  }
+  },
+  "packageRules": [
+    {
+      "description": "Symfony majors are covered by the composer.json range and tested by the unlocked CI jobs; the lock stays on the PHP 8.2 compatible major",
+      "matchPackageNames": ["symfony/*"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
 }

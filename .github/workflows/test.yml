@@ -11,12 +11,28 @@ permissions:
 
 jobs:
   build:
+    name: PHP ${{ matrix.php-versions }} (${{ matrix.dependencies }} dependencies)
 
     runs-on: ubuntu-latest
 
     strategy:
+      fail-fast: false
       matrix:
         php-versions: ['8.2', '8.3', '8.4', '8.5', '8.6']
+        # locked: composer.lock, resolved for PHP 8.2 (Symfony 7)
+        dependencies: ['locked']
+        include:
+          # ignore the lock & its PHP 8.2 platform: resolves the latest
+          # releases the PHP version allows (Symfony 8, PHPUnit 13…)
+          - php-versions: '8.4'
+            dependencies: 'highest'
+          - php-versions: '8.5'
+            dependencies: 'highest'
+          - php-versions: '8.6'
+            dependencies: 'highest'
+          # oldest releases composer.json allows
+          - php-versions: '8.2'
+            dependencies: 'lowest'
 
     steps:
       - uses: actions/checkout@v7
@@ -25,13 +41,16 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-versions }}
-          coverage: ${{ matrix.php-versions == '8.5' && 'pcov' || 'none' }}
+          # pcov on the unlocked jobs too: exercises --coverage-clover against
+          # the php-code-coverage major they resolve
+          coverage: ${{ (matrix.php-versions == '8.5' || matrix.dependencies != 'locked') && 'pcov' || 'none' }}
           ini-values:  zend.assertions=1,  assert.exception=1
 
       - name: Validate composer.json and composer.lock
         run: composer validate --strict
 
       - name: Cache Composer packages
+        if: matrix.dependencies == 'locked'
         id: composer-cache
         uses: actions/cache@v6
         with:
@@ -40,14 +59,28 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-php-${{ matrix.php-versions }}
 
-      - name: Install dependencies
+      - name: Install dependencies (locked)
+        if: matrix.dependencies == 'locked'
         run: composer install --prefer-dist --no-progress
+
+      - name: Update dependencies (highest)
+        if: matrix.dependencies == 'highest'
+        run: |
+          composer config --unset platform.php
+          composer update --prefer-dist --prefer-stable --no-progress
+
+      - name: Update dependencies (lowest)
+        if: matrix.dependencies == 'lowest'
+        run: composer update --prefer-dist --prefer-lowest --prefer-stable --no-progress
+
+      - name: Show resolved Symfony version
+        run: composer show symfony/console
 
       - name: Run the unit tests
         run: vendor/bin/phpunit --testdox
 
       - name: Run the unit tests with coverage (PHP 8.5)
-        if: matrix.php-versions == '8.5'
+        if: matrix.php-versions == '8.5' && matrix.dependencies == 'locked'
         run: vendor/bin/phpunit --coverage-clover=coverage.xml
 
       - name: Run doctest on its own examples
@@ -57,7 +90,7 @@ jobs:
       # doctest itself (/tmp/doctest-coverage.xml, written unmodified by
       # check-example-output.sh — the normalized copy is only for the snapshot)
       - name: Upload coverage to Codecov (PHP 8.5)
-        if: matrix.php-versions == '8.5'
+        if: matrix.php-versions == '8.5' && matrix.dependencies == 'locked'
         uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}

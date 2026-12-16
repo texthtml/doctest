@@ -11,6 +11,7 @@ use TH\DocTest\Location\CodeLocation;
 use TH\DocTest\Subscriber\TestExecutor;
 use TH\DocTest\Subscriber\TestSetup;
 use TH\DocTest\TestCase\Example;
+use TH\DocTest\Tests\UnknownWebmozartAssertion;
 
 /** the CustomAssertions hook routes examples' self::assert* calls through setups */
 final class CustomAssertionsTest extends TestCase
@@ -76,11 +77,8 @@ final class CustomAssertionsTest extends TestCase
         try {
             $dispatcher->dispatch(new Event\ExecuteTest($example));
             static::fail('unknown assertions must still fail the example');
-        } catch (\Error $e) { // @mago-ignore analysis:avoid-catching-error (the native undefined-method Error IS the expected failure)
-            static::assertSame(
-                'Call to undefined method Webmozart\Assert\Assert::NoSuchWebmozartAssertion()',
-                $e->getMessage(),
-            );
+        } catch (\Error|\BadMethodCallException $e) { // @mago-ignore analysis:avoid-catching-error (the native undefined-method Error IS the expected failure)
+            UnknownWebmozartAssertion::assertThrown('NoSuchWebmozartAssertion', $e);
         }
     }
 
@@ -102,8 +100,8 @@ final class CustomAssertionsTest extends TestCase
         try {
             $dispatcher->dispatch(new Event\ExecuteTest($bare));
             static::fail('without the registered handler, assertResult must hit the default dispatch');
-        } catch (\Error $e) { // @mago-ignore analysis:avoid-catching-error (the native undefined-method Error IS the expected failure)
-            static::assertSame('Call to undefined method Webmozart\Assert\Assert::Result()', $e->getMessage());
+        } catch (\Error|\BadMethodCallException $e) { // @mago-ignore analysis:avoid-catching-error (the native undefined-method Error IS the expected failure)
+            UnknownWebmozartAssertion::assertThrown('Result', $e);
         }
 
         static::assertSame(['handler: Result'], CustomAssertionSetup::$calls);
