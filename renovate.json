@@ -14,6 +14,11 @@
       "matchPackageNames": ["symfony/*"],
       "matchUpdateTypes": ["major"],
       "enabled": false
+    },
+    {
+      "description": "mago is published on Packagist before its binaries are uploaded to the GitHub release; wait so the vendor/bin/mago wrapper can download the binary in CI",
+      "matchPackageNames": ["carthage-software/mago"],
+      "minimumReleaseAge": "1 hour"
     }
   ]
 }
