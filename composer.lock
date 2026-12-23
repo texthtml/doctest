@@ -1307,16 +1307,16 @@
     "packages-dev": [
         {
             "name": "carthage-software/mago",
-            "version": "1.68.0",
+            "version": "1.69.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/carthage-software/mago.git",
-                "reference": "5b3c41f0df77fbcdfed0e852e73cf005ddb2d79c"
+                "reference": "282b3110f819ce2a1db657a2c3a9975fe6dc658d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/carthage-software/mago/zipball/5b3c41f0df77fbcdfed0e852e73cf005ddb2d79c",
-                "reference": "5b3c41f0df77fbcdfed0e852e73cf005ddb2d79c",
+                "url": "https://api.github.com/repos/carthage-software/mago/zipball/282b3110f819ce2a1db657a2c3a9975fe6dc658d",
+                "reference": "282b3110f819ce2a1db657a2c3a9975fe6dc658d",
                 "shasum": ""
             },
             "require": {
@@ -1359,7 +1359,7 @@
             ],
             "support": {
                 "issues": "https://github.com/carthage-software/mago/issues",
-                "source": "https://github.com/carthage-software/mago/tree/1.68.0"
+                "source": "https://github.com/carthage-software/mago/tree/1.69.1"
             },
             "funding": [
                 {
@@ -1367,7 +1367,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-19T21:51:17+00:00"
+            "time": "2026-12-23T16:28:46+00:00",
+            "published-time": "2026-12-23T16:35:40+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -2058,7 +2059,8 @@
                 "issues": "https://github.com/revoltphp/event-loop/issues",
                 "source": "https://github.com/revoltphp/event-loop/tree/v1.1.0"
             },
-            "time": "2026-11-14T19:05:53+00:00"
+            "time": "2026-11-14T19:05:53+00:00",
+            "published-time": "2026-11-19T18:36:08+00:00"
         },
         {
             "name": "sebastian/cli-parser",
@@ -3162,5 +3164,5 @@
     "platform-overrides": {
         "php": "8.2"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
